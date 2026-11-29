@@ -1,8 +1,19 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException
 
-app = FastAPI(title="devops-app")
+from app.db import init_db, record_visit
 
 ITEMS = {1: "book", 2: "pen"}
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="devops-app", lifespan=lifespan)
 
 
 @app.get("/health")
@@ -20,3 +31,8 @@ def get_item(item_id: int):
 @app.get("/add")
 def add_numbers(a: int, b: int):
     return {"result": a + b}
+
+
+@app.get("/visits")
+def visits():
+    return {"visits": record_visit()}

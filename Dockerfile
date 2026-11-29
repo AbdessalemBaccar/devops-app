@@ -4,6 +4,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 FROM python:3.12-slim
+LABEL org.opencontainers.image.source=https://github.com/AbdessalemBaccar/devops-app
 WORKDIR /app
 COPY --from=builder /install /usr/local
 COPY app ./app
